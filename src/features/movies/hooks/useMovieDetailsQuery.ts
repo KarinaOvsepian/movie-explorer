@@ -3,11 +3,11 @@ import { movieKeys } from '../api/movieQueryKeys';
 import { movieRepository } from '../api/movieRepository';
 
 export function useMovieDetailsQuery(movieId: number, enabled = true) {
-    const isValidId = Number.isInteger(movieId) && movieId > 0;
+  const isValidId = Number.isInteger(movieId) && movieId > 0;
 
-    return useQuery({
-        queryKey: movieKeys.detail(movieId),
-        queryFn: ({ signal }) => movieRepository.getMovieById(movieId, signal),
-        enabled: enabled && isValidId,
-    });
+  return useQuery({
+    queryKey: movieKeys.detail(movieId),
+    queryFn: ({ signal }) => movieRepository.getMovieById(movieId, signal),
+    enabled: enabled && isValidId,
+  });
 }
