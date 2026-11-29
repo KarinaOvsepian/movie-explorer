@@ -71,7 +71,7 @@ export function MoviesToolbar({
           </label>
           <input
             id="movie-search"
-            type="search"
+            type="text"
             value={inputValue}
             onChange={(event) => setInputValue(event.target.value)}
             placeholder="Пошук фільмів за назвою..."
