@@ -1,7 +1,12 @@
+import { QueryProvider } from '@/app/providers/QueryProvider';
 import { AppRouter } from '@/app/router/AppRouter';
 
 export function App() {
-  return <AppRouter />;
+    return (
+        <QueryProvider>
+            <AppRouter />
+        </QueryProvider>
+    );
 }
 
 export default App;
