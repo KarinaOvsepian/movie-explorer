@@ -8,6 +8,7 @@ import { useSimilarMoviesQuery } from '../hooks/useSimilarMoviesQuery';
 import { MovieCastSection } from '../ui/MovieCastSection';
 import { MovieDetailsSkeleton } from '../ui/MovieDetailsSkeleton';
 import { SimilarMoviesSection } from '../ui/SimilarMoviesSection';
+import { WatchlistActionButton } from '@/features/watchlist/ui/WatchlistActionButton';
 
 export function MovieDetailsPage() {
   const { movieId } = useParams<{ movieId: string }>();
@@ -17,7 +18,6 @@ export function MovieDetailsPage() {
 
   const detailsQuery = useMovieDetailsQuery(parsedId, isValidId);
 
-  // Dependent Queries: запускаються лише після успішного завантаження основної інформації про фільм
   const isDetailsLoaded = detailsQuery.isSuccess;
   const creditsQuery = useMovieCreditsQuery(parsedId, isDetailsLoaded);
   const similarQuery = useSimilarMoviesQuery(parsedId, isDetailsLoaded);
@@ -137,6 +137,10 @@ export function MovieDetailsPage() {
                         «{movie.tagline}»
                       </p>
                     )}
+                  </div>
+
+                  <div className="pt-1">
+                    <WatchlistActionButton movie={movie} variant="detail" />
                   </div>
 
                   {movie.genres.length > 0 && (

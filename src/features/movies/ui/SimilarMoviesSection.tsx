@@ -4,6 +4,7 @@ import { MovieCard } from '@/shared/ui/MovieCard';
 import { MoviesGridSkeleton } from '@/shared/ui/SkeletonCard';
 import { usePrefetchMovie } from '../hooks/usePrefetchMovie';
 import type { Movie } from '../model/types';
+import { WatchlistActionButton } from '@/features/watchlist/ui/WatchlistActionButton';
 
 interface SimilarMoviesSectionProps {
   movies: Movie[];
@@ -43,7 +44,12 @@ export function SimilarMoviesSection({
       {!isLoading && !isError && movies.length > 0 && (
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
           {movies.map((movie) => (
-            <MovieCard key={movie.id} movie={movie} onPrefetch={prefetchMovie} />
+            <MovieCard
+              key={movie.id}
+              movie={movie}
+              onPrefetch={prefetchMovie}
+              actionSlot={<WatchlistActionButton movie={movie} />}
+            />
           ))}
         </div>
       )}

@@ -8,6 +8,7 @@ import { useMovieSearchParams } from '../hooks/useMovieSearchParams';
 import { useMoviesQuery } from '../hooks/useMoviesQuery';
 import { usePrefetchMovie } from '../hooks/usePrefetchMovie';
 import { MoviesToolbar } from '../ui/MoviesToolbar';
+import { WatchlistActionButton } from '@/features/watchlist/ui/WatchlistActionButton';
 
 export function MoviesPage() {
   const { params, hasActiveFilters, setSearchQuery, setGenreId, setSortBy, setPage, resetFilters } =
@@ -105,7 +106,12 @@ export function MoviesPage() {
           <>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
               {moviesQuery.data.movies.map((movie) => (
-                <MovieCard key={movie.id} movie={movie} onPrefetch={prefetchMovie} />
+                <MovieCard
+                  key={movie.id}
+                  movie={movie}
+                  onPrefetch={prefetchMovie}
+                  actionSlot={<WatchlistActionButton movie={movie} />}
+                />
               ))}
             </div>
 

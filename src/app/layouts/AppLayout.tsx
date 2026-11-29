@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from 'react-router';
 import { ThemeToggle } from '@/features/theme/ui/ThemeToggle';
+import { useWatchlistStore } from '@/features/watchlist/model/useWatchlistStore';
 import { ToastContainer } from '@/shared/ui/ToastContainer';
 
 function getNavLinkClass({ isActive }: { isActive: boolean }): string {
@@ -10,6 +11,8 @@ function getNavLinkClass({ isActive }: { isActive: boolean }): string {
 }
 
 export function AppLayout() {
+  const watchlistCount = useWatchlistStore((state) => state.items.length);
+
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors">
       <header className="sticky top-0 z-40 border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md">
@@ -28,7 +31,12 @@ export function AppLayout() {
                 Каталог
               </NavLink>
               <NavLink to="/watchlist" className={getNavLinkClass}>
-                Watchlist
+                <span>Watchlist</span>
+                {watchlistCount > 0 && (
+                  <span className="ml-1.5 inline-flex items-center justify-center rounded-full bg-indigo-100 dark:bg-indigo-950 px-1.5 py-0.5 text-[11px] font-extrabold text-indigo-700 dark:text-indigo-300">
+                    {watchlistCount}
+                  </span>
+                )}
               </NavLink>
               <NavLink to="/profile" className={getNavLinkClass}>
                 Профіль
