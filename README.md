@@ -3,7 +3,7 @@
 Підсумковий SPA-застосунок для пошуку та дослідження фільмів, перегляду детальної інформації про стрічки й акторський склад, а також ведення власного **Watchlist** із персональними оцінками та нотатками.
 
 - **Предметна область:** №2 — _Movie Explorer_ (каталог фільмів, жанри, пошук, деталі, watchlist та власні оцінки).
-- **Deployed version:** [https://movie-explorer-app.vercel.app](https://movie-explorer-app.vercel.app)
+- **Deployed version:** [https://movie-explorer-seven-mocha.vercel.app/movies](https://movie-explorer-seven-mocha.vercel.app/movies)
 
 ---
 
