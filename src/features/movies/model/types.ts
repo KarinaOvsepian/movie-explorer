@@ -1,4 +1,4 @@
-import type { MovieSort } from '../../../shared/config/constants';
+import type { MovieSort } from '@/shared/config/constants';
 
 export interface Genre {
     id: number;

@@ -1,4 +1,4 @@
-import { TMDB_IMAGE_SIZES } from '../config/constants';
+import { TMDB_IMAGE_SIZES } from '@/shared/config/constants';
 
 const IMAGE_BASE_URL = import.meta.env.VITE_TMDB_IMAGE_BASE_URL || 'https://image.tmdb.org/t/p';
 
