@@ -41,7 +41,7 @@ export function ModalDialog({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-xs p-0 sm:p-4"
       onClick={() => {
         if (!disableClose) onClose();
       }}
@@ -51,10 +51,13 @@ export function ModalDialog({
         aria-modal="true"
         aria-labelledby={titleId}
         onClick={(event) => event.stopPropagation()}
-        className="w-full max-w-lg rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-2xl"
+        className="w-full sm:max-w-lg max-h-[90dvh] flex flex-col rounded-t-2xl sm:rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl overflow-hidden"
       >
-        <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3.5 mb-4">
-          <h2 id={titleId} className="text-lg font-bold text-slate-900 dark:text-white">
+        <div className="shrink-0 flex items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 px-4 pt-4 pb-3 sm:px-6 sm:pt-5 sm:pb-3.5">
+          <h2
+            id={titleId}
+            className="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-snug"
+          >
             {title}
           </h2>
           <button
@@ -62,13 +65,13 @@ export function ModalDialog({
             onClick={onClose}
             disabled={disableClose}
             aria-label="Закрити діалогове вікно"
-            className="rounded-lg px-2 py-1 text-sm font-semibold text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 disabled:opacity-40"
+            className="shrink-0 inline-flex items-center justify-center w-8 h-8 rounded-lg text-sm font-semibold text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200 disabled:opacity-40 transition-colors"
           >
             ✕
           </button>
         </div>
 
-        {children}
+        <div className="overflow-y-auto px-4 pt-4 pb-5 sm:px-6 sm:pb-6">{children}</div>
       </div>
     </div>
   );
